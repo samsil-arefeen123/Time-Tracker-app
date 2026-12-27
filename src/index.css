@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-elevated: #f6f7f8;
+  --surface-hover: #eef0f3;
+  --ink-primary: #111214;
+  --ink-muted: #525660;
+  --ink-subtle: #5f646f;
+  --rule-hairline: #e2e4e9;
+  --rule-strong: #c7cbd4;
+  --accent-action: #111214;
+  --accent-action-ink: #ffffff;
+  --focus-ring: #111214;
+  --danger-ink: #be123c;
+  --danger-surface: #fff1f2;
+  --danger-rule: #fecdd3;
+  --gap-border: #b6bcc8;
+  --gap-surface: #fafbfc;
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #121316;
+  --surface-elevated: #1a1c21;
+  --surface-hover: #22252c;
+  --ink-primary: #f2f3f5;
+  --ink-muted: #a1a6b3;
+  --ink-subtle: #8e94a3;
+  --rule-hairline: #2a2d35;
+  --rule-strong: #3c414d;
+  --accent-action: #f2f3f5;
+  --accent-action-ink: #121316;
+  --focus-ring: #f2f3f5;
+  --danger-ink: #fda4af;
+  --danger-surface: #2c151b;
+  --danger-rule: #5e2331;
+  --gap-border: #464b58;
+  --gap-surface: #16181d;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-rule-hairline: var(--rule-hairline);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent-action: var(--accent-action);
+  --color-accent-action-ink: var(--accent-action-ink);
+  --font-sans: var(--font-sans);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--surface);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.tactile-transition {
+  transition-property: transform, opacity, background-color, border-color;
+  transition-duration: var(--motion-duration);
+  transition-timing-function: var(--motion-ease);
+}
+
+.tactile-press:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-transition {
+    transition-duration: 0ms;
+  }
+  .tactile-press:active {
+    transform: none;
+  }
+}
+
+/* Ensure Recharts text inherits tabular numerals and theme ink cleanly */
+.recharts-text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-muted);
+}
